@@ -1,0 +1,113 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 古典籍
+  en: Old and rare materials
+description:
+  ja: |-
+    デジタル化された古典籍（江戸時代以前の和漢書、古文書、絵図など）の書誌です。1 行が 1 点です。
+
+    - 複数の値はリストで持ちます
+  en: |-
+    Digitized old and rare materials, such as pre-modern books, manuscripts and picture maps. Each row is one item.
+
+    - Columns with several values are lists
+sources: [ndl_digital_collections]
+primary_key: [item_id]
+columns:
+  - name: item_id
+    title:
+      ja: 資料の番号
+      en: Item ID
+    description:
+      ja: "国立国会図書館デジタルコレクションの永続的識別子（info:ndljp/pid/）の数字"
+      en: "Number in the persistent identifier (info:ndljp/pid/) of the NDL Digital Collections"
+  - name: title
+    title:
+      ja: タイトル
+      en: Title
+  - name: volume
+    title:
+      ja: 巻次・部編番号
+      en: Volume or part
+  - name: series_titles
+    title:
+      ja: シリーズのタイトル
+      en: Series titles
+  - name: edition
+    title:
+      ja: 版表示
+      en: Edition statement
+  - name: authors
+    title:
+      ja: 著者
+      en: Authors
+    description:
+      ja: "役割が付く値もあります。「文部省 編」など"
+      en: "Some values include a role, such as 編 (editor)"
+  - name: publishers
+    title:
+      ja: 出版者
+      en: Publishers
+  - name: published_text
+    title:
+      ja: 出版日の表記
+      en: Publication date as written
+    description:
+      ja: "「大正15」「明43」など、資料の表記に沿った文字列"
+      en: "Text as recorded for the item, such as 大正15"
+  - name: published_w3cdtf
+    title:
+      ja: 出版日
+      en: Publication date
+    description:
+      ja: "W3CDTF の形の日付。年だけの値と、年月・年月日の値があります。2 つの値は「||」で区切られます"
+      en: "W3CDTF date: year, year-month or full date. Two values are separated by ||"
+  - name: publication_year
+    title:
+      ja: 出版年
+      en: Publication year
+    description:
+      ja: "出版日の最初の年"
+      en: "First year in the publication date"
+  - name: extent
+    title:
+      ja: 容量・大きさ
+      en: Extent and size
+    description:
+      ja: "「82p 図版 ; 18cm」など"
+      en: "For example 82p 図版 ; 18cm"
+  - name: subjects
+    title:
+      ja: 件名
+      en: Subjects
+  - name: collections
+    title:
+      ja: コレクション
+      en: Collections
+  - name: availability
+    title:
+      ja: 公開範囲
+      en: Availability
+    description:
+      ja: "インターネット公開・入手困難資料・国立国会図書館内限定公開のどれか。入手困難資料は、図書館と個人の登録利用者への送信で読めます"
+      en: "Open on the internet (インターネット公開), out of print and sent to libraries and registered users (入手困難資料), or viewable only at the NDL (国立国会図書館内限定公開)"
+    dimension: categorical
+  - name: rights_status
+    title:
+      ja: 権利区分
+      en: Rights status
+    description:
+      ja: "インターネット公開の資料だけにあります。保護期間満了・許諾・裁定のどれか"
+      en: "Only for items open on the internet: expired (保護期間満了), permission (許諾) or ruling (裁定)"
+    dimension: categorical
+  - name: rights_note
+    title:
+      ja: 権利区分の注記
+      en: Rights note
+  - name: source_url
+    title:
+      ja: 資料のページ
+      en: Item page
+    description:
+      ja: "国立国会図書館デジタルコレクションの URL"
+      en: "URL in the NDL Digital Collections"

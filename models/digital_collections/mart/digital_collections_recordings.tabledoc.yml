@@ -1,0 +1,84 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 歴史的音源
+  en: Historical recordings
+description:
+  ja: |-
+    デジタル化された歴史的音源（主に SP レコード）の書誌です。1 行が 1 音源です。
+
+    - 複数の値はリストで持ちます
+  en: |-
+    Digitized historical recordings, mainly from 78 rpm records. Each row is one recording.
+
+    - Columns with several values are lists
+sources: [ndl_digital_collections]
+primary_key: [item_id]
+columns:
+  - name: item_id
+    title:
+      ja: 資料の番号
+      en: Item ID
+    description:
+      ja: "国立国会図書館デジタルコレクションの永続的識別子（info:ndljp/pid/）の数字"
+      en: "Number in the persistent identifier (info:ndljp/pid/) of the NDL Digital Collections"
+  - name: title
+    title:
+      ja: タイトル
+      en: Title
+  - name: creators
+    title:
+      ja: 作詞・作曲・編曲・実演
+      en: Writers and performers
+    description:
+      ja: "役割が付く値もあります。「北原　白秋[作詞]」など"
+      en: "Some values include a role, such as [作詞] (lyrics)"
+  - name: label
+    title:
+      ja: レーベル
+      en: Label
+    dimension: categorical
+  - name: published_w3cdtf
+    title:
+      ja: 出版日
+      en: Publication date
+    description:
+      ja: "W3CDTF の形の日付。年だけの値と、年月・年月日の値があります。2 つの値は「||」で区切られます"
+      en: "W3CDTF date: year, year-month or full date. Two values are separated by ||"
+  - name: publication_year
+    title:
+      ja: 出版年
+      en: Publication year
+    description:
+      ja: "出版日の年"
+      en: "Year in the publication date"
+  - name: catalog_numbers
+    title:
+      ja: 商品番号
+      en: Catalog numbers
+  - name: genres
+    title:
+      ja: ジャンル
+      en: Genres
+  - name: availability
+    title:
+      ja: 公開範囲
+      en: Availability
+    description:
+      ja: "インターネット公開か、れきおん参加館限定"
+      en: "Open on the internet (インターネット公開) or playable only at participating libraries (れきおん参加館限定)"
+    dimension: categorical
+  - name: rights_status
+    title:
+      ja: 権利区分
+      en: Rights status
+    description:
+      ja: "インターネット公開の資料だけにあります。保護期間満了・許諾・裁定のどれか"
+      en: "Only for items open on the internet: expired (保護期間満了), permission (許諾) or ruling (裁定)"
+    dimension: categorical
+  - name: source_url
+    title:
+      ja: 資料のページ
+      en: Item page
+    description:
+      ja: "国立国会図書館デジタルコレクションの URL"
+      en: "URL in the NDL Digital Collections"

@@ -1,0 +1,38 @@
+{# 「||」で区切られた複数の値をリストにする #}
+{% macro ndl_list(column) -%}
+list_filter(list_transform(string_split({{ column }}, '||'), lambda x: trim(x)), lambda x: x <> '')
+{%- endmacro %}
+
+{# W3CDTF の日付から n 番目の年を取り出す。年が 4 桁でない値は NULL #}
+{% macro ndl_year(column, n=1) -%}
+try_cast(nullif(regexp_extract(split_part({{ column }}, '||', {{ n }}), '^\[?(\d{4})(?:\D|$)', 1), '') as integer)
+{%- endmacro %}
+
+{# 「平成9年3月24日」の形の和暦を日付にする。日までそろわない値は NULL #}
+{% macro ndl_japanese_date(column) -%}
+{%- set pattern = "'^(明治|大正|昭和|平成|令和)(元|\\d{1,2})年(\\d{1,2})月(\\d{1,2})日'" -%}
+try_cast(
+    (
+        case regexp_extract({{ column }}, {{ pattern }}, 1)
+            when '明治' then 1867 when '大正' then 1911 when '昭和' then 1925 when '平成' then 1988 when '令和' then 2018
+        end
+        + try_cast(replace(regexp_extract({{ column }}, {{ pattern }}, 2), '元', '1') as integer)
+    )
+    || '-' || lpad(regexp_extract({{ column }}, {{ pattern }}, 3), 2, '0')
+    || '-' || lpad(regexp_extract({{ column }}, {{ pattern }}, 4), 2, '0') as date
+)
+{%- endmacro %}
+
+{# 資料の番号。info:ndljp/pid/ の後ろの数字 #}
+{% macro ndl_item_id() -%}
+regexp_extract("永続的識別子", '^info:ndljp/pid/(\d+)$', 1)
+{%- endmacro %}
+
+{% macro ndl_read(kind) -%}
+{# 値の中の引用符は文字として読む #}
+select *
+from read_csv(
+    'data/ndl/tsv/dataset_*_{{ kind }}_*.tsv',
+    delim = '\t', header = true, quote = '', escape = '', all_varchar = true, union_by_name = true
+)
+{%- endmacro %}
