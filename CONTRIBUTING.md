@@ -8,6 +8,8 @@
 
 `reference/files.csv` に、ファイルごとのバイト数・SHA-256・行数があります。`main.py` は、ファイルがすべてそろい SHA-256 が一致するときだけ先へ進みます。新しいファイルが公開されたら、`reference/files.csv` と、README.md・`tabledoc.yml` の時点を直します。
 
+件名標目表は `pipelines/subject_headings.py` がビルドのたびに取得します。配布ファイルは毎日更新されます。
+
 ## ビルド
 
 手元でビルドして公開します。GitHub Actions は検査だけを行います。
@@ -22,5 +24,6 @@ FDL_CREATE=public scripts/build.sh   # fdl clone → python main.py → fdl comm
 
 ```bash
 uv run python -c "from pipelines.ndl import extract_tsv; extract_tsv()"
+uv run python -c "from pipelines.subject_headings import download_subject_headings; download_subject_headings()"
 uv run dbt build --profiles-dir ci
 ```

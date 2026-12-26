@@ -44,19 +44,19 @@ columns:
     dimension: categorical
   - name: ndc10_codes
     title:
-      ja: 日本十進分類法 10 版の記号
-      en: NDC 10th edition numbers
+      ja: 日本十進分類法 新訂10版
+      en: NDC 10th edition codes
     description:
       ja: "件名に対応する代表的な分類記号"
       en: "Representative class numbers for the heading, from the Nippon Decimal Classification"
   - name: ndc9_codes
     title:
-      ja: 日本十進分類法 9 版の記号
-      en: NDC 9th edition numbers
+      ja: 日本十進分類法 新訂9版
+      en: NDC 9th edition codes
   - name: ndlc_codes
     title:
-      ja: 国立国会図書館分類表の記号
-      en: NDLC numbers
+      ja: 国立国会図書館分類表
+      en: NDLC codes
     description:
       ja: "件名に対応する代表的な分類記号"
       en: "Representative class numbers for the heading, from the National Diet Library Classification"

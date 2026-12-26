@@ -10,7 +10,6 @@ NDJSON にする。TSV のファイルは、標目の種類（普通件名・地
 """
 
 import json
-import logging
 import xml.etree.ElementTree as ET
 import zipfile
 from collections.abc import Iterator
@@ -18,8 +17,6 @@ from itertools import chain
 from pathlib import Path
 
 from shared.fetch import download, replacing
-
-logger = logging.getLogger("pipelines")
 
 URL = "https://id.ndl.go.jp/auth/data/download/ndlsh-rdf.zip"
 USER_AGENT = "queria-build"
@@ -90,5 +87,4 @@ def download_subject_headings() -> int:
         raise RuntimeError(f"no headings in {URL}")
     with replacing(OUTPUT_DIR / "headings.ndjson") as partial:
         partial.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
-    logger.info("  subject headings: %d", len(rows))
     return len(rows)

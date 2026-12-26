@@ -1,6 +1,6 @@
-# 国立国会図書館の書誌
+# 国立国会図書館の書誌と件名標目表
 
-国立国会図書館デジタルコレクションの図書・古典籍・雑誌・博士論文・歴史的音源の書誌です。国立国会図書館の[オープンデータセット](https://www.ndl.go.jp/dlib/standards/opendataset)から作ります。今の収録は 2026 年 2 月 2 日時点の 2,967,385 件です。
+国立国会図書館デジタルコレクションの図書・古典籍・雑誌・博士論文・歴史的音源の書誌です。国立国会図書館の[オープンデータセット](https://www.ndl.go.jp/dlib/standards/opendataset)から作ります。今の収録は 2026 年 2 月 2 日時点の 2,967,385 件です。本の主題を表す言葉をまとめた国立国会図書館件名標目表も入っています。件名標目表は、ビルドした日の配布ファイルの内容です。
 
 ## テーブル
 
@@ -11,8 +11,12 @@
 | `digital_collections.periodicals` | 雑誌。1 行が 1 タイトルで、巻号ごとの行はありません | 15,258 |
 | `digital_collections.dissertations` | 博士論文。授与した大学・学位・授与日 | 182,514 |
 | `digital_collections.recordings` | 歴史的音源。主に SP レコード | 48,732 |
+| `subject_headings.headings` | 件名標目。よみ・種類・日本十進分類法などの記号 | 約 2.1 万 |
+| `subject_headings.synonyms` | 件名標目の同義語 | 約 3.6 万 |
+| `subject_headings.relations` | 件名標目の上位語・下位語・関連語 | 約 5.6 万 |
+| `subject_headings.external_ids` | 件名標目に対応する、米国議会図書館件名標目表などの ID | 約 2.3 万 |
 
-`item_id` は、すべてのテーブルを通して重複しません。資料のページは `source_url` で開けます。
+`item_id` は、デジタルコレクションのすべてのテーブルを通して重複しません。資料のページは `source_url` で開けます。
 
 ## 使い方
 
@@ -45,6 +49,28 @@ ORDER BY dissertations DESC
 LIMIT 20;
 ```
 
+「エネルギー」と、それより意味の狭い件名が付いた図書を、件名ごとに数える:
+
+```sql
+WITH RECURSIVE narrower AS (
+    SELECT heading_id, name
+    FROM ndl.subject_headings.headings
+    WHERE name = 'エネルギー'
+    UNION
+    SELECT r.heading_id, r.name
+    FROM narrower AS n
+    JOIN ndl.subject_headings.relations AS r
+        ON r.related_heading_id = n.heading_id AND r.relation = '上位語'
+)
+SELECT n.name, count(*) AS books
+FROM (SELECT item_id, unnest(subjects) AS subject FROM ndl.digital_collections.books) AS b
+JOIN narrower AS n ON n.name = b.subject
+GROUP BY n.name
+ORDER BY books DESC;
+```
+
+件名標目表の使い方は、[件名標目表のガイド](models/subject_headings/README.md)にあります。
+
 ## 注意
 
 - 国立国会図書館がデジタル化した資料だけの書誌です。所蔵するすべての資料ではありません
@@ -54,3 +80,5 @@ LIMIT 20;
 ## 出典と利用条件
 
 [国立国会図書館オープンデータセット](https://www.ndl.go.jp/dlib/standards/opendataset)の「国立国会図書館デジタルコレクション書誌情報」を加工しています。書誌はパブリックドメインで、営利・非営利を問わず手続きなしで使えます。書誌から開ける画像と音声は含みません。それぞれの資料の利用条件に従ってください。
+
+件名標目表（`subject_headings`）は、[Web NDL Authorities](https://id.ndl.go.jp/auth/ndla/)（国立国会図書館）から取得したデータを加工しています。申請なしで、営利の目的にも使えます。このデータを使った成果物を公表するときは、Web NDL Authorities から取得したデータであることを明示してください（[利用条件](https://id.ndl.go.jp/information/use/)）。
