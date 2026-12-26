@@ -1,0 +1,43 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 件名標目とほかの件名表の対応
+  en: Links to other subject heading lists
+description:
+  ja: |-
+    件名標目に対応する、米国議会図書館と日本図書館協会の件名の ID です。1 行が 1 件名の 1 つの対応です。
+  en: |-
+    IDs of matching headings from the Library of Congress and the Japan Library Association. Each row is one match for one heading.
+sources: [ndlsh]
+primary_key: [heading_id, id_type, id_value, match_type]
+columns:
+  - name: heading_id
+    title:
+      ja: 件名の ID
+      en: Heading ID
+    description:
+      ja: "Web NDL Authorities の典拠 ID。先頭の s は一般細目、k は形式細目"
+      en: "Authority ID in Web NDL Authorities. A leading s marks a general subdivision, and k a form subdivision"
+  - name: id_type
+    title:
+      ja: ID の種類
+      en: ID type
+    description:
+      ja: "lcsh（米国議会図書館件名標目表）・lcnaf（米国議会図書館の名称典拠）・bsh4（基本件名標目表 第 4 版）"
+      en: "lcsh (Library of Congress Subject Headings), lcnaf (Library of Congress Name Authority File) or bsh4 (Basic Subject Headings, 4th edition)"
+    dimension: categorical
+  - name: id_value
+    title:
+      ja: 相手の ID
+      en: ID
+  - name: match_type
+    title:
+      ja: 一致の度合い
+      en: Match type
+    description:
+      ja: "完全一致・近似"
+      en: "完全一致 (exact match) or 近似 (close match)"
+    dimension: categorical
+  - name: uri
+    title:
+      ja: 相手の URI
+      en: URI

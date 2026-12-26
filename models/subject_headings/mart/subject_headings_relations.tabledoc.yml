@@ -1,0 +1,48 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 件名標目の上位語・下位語・関連語
+  en: Broader, narrower and related headings
+description:
+  ja: |-
+    件名標目どうしの意味のつながりです。1 行が 1 件名から見た 1 つの上位語・下位語・関連語です。
+
+    - 1 つの件名に上位語が 2 つ以上あることも、1 つも無いこともあります
+    - 上位語と下位語は配布元の記載のままで、片方の向きだけが載っている組が少しあります
+  en: |-
+    How subject headings relate in meaning. Each row is one broader, narrower or related heading, seen from one heading.
+
+    - A heading can have several broader headings, or none
+    - Broader and narrower headings are as published. A few pairs are given in one direction only
+sources: [ndlsh]
+primary_key: [heading_id, relation, related_heading_id]
+columns:
+  - name: heading_id
+    title:
+      ja: 件名の ID
+      en: Heading ID
+    description:
+      ja: "Web NDL Authorities の典拠 ID。先頭の s は一般細目、k は形式細目"
+      en: "Authority ID in Web NDL Authorities. A leading s marks a general subdivision, and k a form subdivision"
+  - name: name
+    title:
+      ja: 件名
+      en: Heading
+  - name: relation
+    title:
+      ja: 関係
+      en: Relation
+    description:
+      ja: "上位語（意味が広い）・下位語（意味が狭い）・関連語。件名から見た相手の位置"
+      en: "上位語 (broader), 下位語 (narrower) or 関連語 (related): what the other heading is to this one"
+    dimension: categorical
+  - name: related_heading_id
+    title:
+      ja: 相手の件名の ID
+      en: Related heading ID
+  - name: related_name
+    title:
+      ja: 相手の件名
+      en: Related heading
+    description:
+      ja: "相手が配布ファイルに無いときは NULL"
+      en: "NULL when the other heading is not in the published file"
