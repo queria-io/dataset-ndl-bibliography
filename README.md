@@ -49,6 +49,32 @@ ORDER BY dissertations DESC
 LIMIT 20;
 ```
 
+博士論文の大学を、[Wikidata](https://queria.io/datasets/queria/wikidata) の日本語名と別名を使って、[OpenAlex](https://queria.io/datasets/queria/openalex) の研究機関と結合する:
+
+```sql
+WITH universities AS (
+    SELECT university, count(*) AS dissertations
+    FROM ndl.digital_collections.dissertations
+    GROUP BY university
+)
+SELECT
+    i.ror_id,
+    i.name,
+    list(DISTINCT u.university) AS names_in_ndl,
+    sum(u.dissertations) AS dissertations,
+    any_value(i.works_count) AS works_count
+FROM universities AS u
+JOIN wikidata.items.labels AS l
+    ON l.text = u.university AND l.language = 'ja' AND l.kind IN ('label', 'alias')
+JOIN wikidata.items.external_ids AS e
+    ON e.id = l.id AND e.property = 'P6782' AND e.rank <> 'deprecated'
+JOIN openalex.organizations.institutions AS i ON i.ror_id = e.value
+GROUP BY i.ror_id, i.name
+ORDER BY dissertations DESC;
+```
+
+`ror_id` は研究機関の国際的な ID（ROR）です。改称した大学と、「慶応」「慶應」のような字の違いは、今の大学にまとまります。2026 年 12 月の時点で、大学 322 種類のうち 285 種類、博士論文の 97% が結合できます。残りの多くは、東京帝国大学や富山医科薬科大学のような、制度の変更や統合でなくなった大学です。
+
 「エネルギー」と、それより意味の狭い件名が付いた図書を、件名ごとに数える:
 
 ```sql
