@@ -7,3 +7,5 @@ on:
 jobs:
   check:
     uses: queria-io/dataset-shared/.github/workflows/check.yml@main
+    with:
+      tests: pipelines

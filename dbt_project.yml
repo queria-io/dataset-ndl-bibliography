@@ -27,3 +27,8 @@ models:
         +materialized: ephemeral
       stg:
         +materialized: ephemeral
+    subject_headings:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
