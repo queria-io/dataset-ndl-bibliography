@@ -7,10 +7,12 @@ description:
     デジタル化された古典籍（江戸時代以前の和漢書、古文書、絵図など）の書誌です。1 行が 1 点です。
 
     - 複数の値はリストで持ちます
+    - 合冊のタイトルは「||」でつながっています
   en: |-
     Digitized old and rare materials, such as pre-modern books, manuscripts and picture maps. Each row is one item.
 
     - Columns with several values are lists
+    - Titles bound together are joined with ||
 sources: [ndl_digital_collections]
 primary_key: [item_id]
 columns:
@@ -67,8 +69,8 @@ columns:
       ja: 出版年
       en: Publication year
     description:
-      ja: "出版日の最初の年"
-      en: "First year in the publication date"
+      ja: "出版日の最初の年。世紀までしか分からない資料は空で、年代まで分かる資料はその年代の最初の年です"
+      en: "First year in the publication date. Empty when only the century is known; the first year of the decade when only the decade is known"
   - name: extent
     title:
       ja: 容量・大きさ

@@ -16,17 +16,17 @@
 
 ## 使い方
 
-件名に「養蚕」が付いた図書を、出版された年代ごとに数える:
+件名に「料理」が付いた図書を、出版された年代ごとに数える:
 
 ```sql
 SELECT publication_year // 10 * 10 AS decade, count(*) AS books
 FROM ndl.digital_collections.books
-WHERE list_contains(subjects, '養蚕')
+WHERE list_contains(subjects, '料理')
 GROUP BY decade
 ORDER BY decade;
 ```
 
-つくばについての図書のうち、インターネットで読めるものを並べる:
+タイトルに「筑波」が入る図書のうち、インターネットで読めるものを並べる:
 
 ```sql
 SELECT title, authors, publication_year, source_url
@@ -48,8 +48,8 @@ LIMIT 20;
 ## 注意
 
 - 国立国会図書館がデジタル化した資料だけの書誌です。所蔵するすべての資料ではありません
-- 件名と分類が付いていない資料があります。図書で件名があるのは 44% です
-- 年が 4 桁でないなど、読み取れない日付の `publication_year` は空です。元の表記は `published_text` と `published_w3cdtf` にあります
+- 件名と分類が付いていない資料があります。図書で件名があるのは 44% で、1930 年代までの図書では 1 割未満です。件名で年代を比べると、戦前が少なく見えます
+- 出版年が分からない資料と、世紀までしか分からない資料の `publication_year` は空です。元の表記は `published_text` と `published_w3cdtf` にあります
 
 ## 出典と利用条件
 

@@ -2,7 +2,7 @@
 
 select
     {{ ndl_item_id() }} as item_id,
-    "タイトル" as title,
+    {{ ndl_text('"タイトル"') }} as title,
     {{ ndl_list('"著者"') }} as creators,
     "出版者" as label,
     "出版日（W3CDTF）" as published_w3cdtf,

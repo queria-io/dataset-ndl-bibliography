@@ -1,11 +1,24 @@
 {# 「||」で区切られた複数の値をリストにする #}
 {% macro ndl_list(column) -%}
-list_filter(list_transform(string_split({{ column }}, '||'), lambda x: trim(x)), lambda x: x <> '')
+list_filter(list_transform(string_split({{ column }}, '||'), lambda x: trim(x, ' 　')), lambda x: x <> '')
 {%- endmacro %}
 
-{# W3CDTF の日付から n 番目の年を取り出す。年が 4 桁でない値は NULL #}
+{# 前後の空白（全角を含む）を除く #}
+{% macro ndl_text(column) -%}
+trim({{ column }}, ' 　')
+{%- endmacro %}
+
+{# W3CDTF の日付から n 番目の年を取り出す。年が 4 桁でない値と、年が分からない資料に付く 0000・1000 は NULL #}
 {% macro ndl_year(column, n=1) -%}
-try_cast(nullif(regexp_extract(split_part({{ column }}, '||', {{ n }}), '^\[?(\d{4})(?:\D|$)', 1), '') as integer)
+nullif(nullif(try_cast(nullif(regexp_extract(split_part({{ column }}, '||', {{ n }}), '^\[?(\d{4})(?:\D|$)', 1), '') as integer), 0), 1000)
+{%- endmacro %}
+
+{# 出版年。表記が「[19--]」のように世紀までで、年が 1900 のように切りのよい値になっているときは NULL #}
+{% macro ndl_publication_year(column, written) -%}
+case
+    when {{ written }} like '%--%' and {{ ndl_year(column) }} % 100 = 0 then null
+    else {{ ndl_year(column) }}
+end
 {%- endmacro %}
 
 {# 「平成9年3月24日」の形の和暦を日付にする。日までそろわない値は NULL #}

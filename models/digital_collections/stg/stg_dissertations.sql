@@ -2,9 +2,9 @@
 
 select
     {{ ndl_item_id() }} as item_id,
-    "タイトル" as title,
+    {{ ndl_text('"タイトル"') }} as title,
     {{ ndl_list('"著者"') }} as authors,
-    "博士授与大学名" as university,
+    split_part("博士授与大学名", '||', 1) as university,
     "博士論文報告番号" as dissertation_number,
     "博士学位分野名" as degree,
     "博士授与日" as degree_awarded_text,
