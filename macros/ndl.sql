@@ -13,12 +13,18 @@ trim({{ column }}, ' 　')
 nullif(nullif(try_cast(nullif(regexp_extract(split_part({{ column }}, '||', {{ n }}), '^\[?(\d{4})(?:\D|$)', 1), '') as integer), 0), 1000)
 {%- endmacro %}
 
-{# 出版年。表記が「[19--]」のように世紀までで、年が 1900 のように切りのよい値になっているときは NULL #}
+{# 出版年。「[19--]」や「[江戸後期]」のように年の数字が無い表記に、1900 や 1800 のような 100 年単位の年が付いているときは NULL #}
 {% macro ndl_publication_year(column, written) -%}
 case
-    when {{ written }} like '%--%' and {{ ndl_year(column) }} % 100 = 0 then null
+    when {{ ndl_year(column) }} % 100 = 0
+        and ({{ written }} like '%--%' or not regexp_matches({{ written }}, '[0-9０-９元一二三四五六七八九十]')) then null
     else {{ ndl_year(column) }}
 end
+{%- endmacro %}
+
+{# 創刊年が「[19--]-1964」のように世紀までの雑誌か。このとき、最初の年は最終号の年を指す #}
+{% macro ndl_start_unknown(written) -%}
+coalesce(regexp_matches({{ written }}, '^[\[〔]?\d{2}--[\]〕]?-'), false)
 {%- endmacro %}
 
 {# 「平成9年3月24日」の形の和暦を日付にする。日までそろわない値は NULL #}

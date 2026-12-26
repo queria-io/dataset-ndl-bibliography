@@ -9,8 +9,12 @@ select
     {{ ndl_list('"出版者"') }} as publishers,
     {{ ndl_text('"出版日"') }} as published_text,
     "出版日（W3CDTF）" as published_w3cdtf,
-    {{ ndl_year('"出版日（W3CDTF）"') }} as start_year,
-    {{ ndl_year('"出版日（W3CDTF）"', 2) }} as end_year,
+    case when not {{ ndl_start_unknown('"出版日"') }} then {{ ndl_year('"出版日（W3CDTF）"') }} end as start_year,
+    case
+        when {{ ndl_start_unknown('"出版日"') }} and {{ ndl_year('"出版日（W3CDTF）"', 2) }} is null
+            then {{ ndl_year('"出版日（W3CDTF）"') }}
+        else {{ ndl_year('"出版日（W3CDTF）"', 2) }}
+    end as end_year,
     {{ ndl_list('"識別子（ISSN）"') }} as issns,
     {{ ndl_text('"容量・大きさ"') }} as extent,
     {{ ndl_list('"分類（NDLC）"') }} as ndlc_codes,
