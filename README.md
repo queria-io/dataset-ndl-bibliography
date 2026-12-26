@@ -62,12 +62,14 @@ WITH RECURSIVE narrower AS (
     JOIN ndl.subject_headings.relations AS r
         ON r.related_heading_id = n.heading_id AND r.relation = '上位語'
 )
-SELECT n.name, count(*) AS books
+SELECT n.name, count(DISTINCT b.item_id) AS books
 FROM (SELECT item_id, unnest(subjects) AS subject FROM ndl.digital_collections.books) AS b
-JOIN narrower AS n ON n.name = b.subject
+JOIN narrower AS n ON n.name = split_part(b.subject, '--', 1)
 GROUP BY n.name
 ORDER BY books DESC;
 ```
+
+図書の件名には「陸軍--日本」のように細目が付くものがあります。細目を付けたままだと件名標目と結合できない件名が多いので、`split_part` で「--」より前だけを使います。
 
 件名標目表の使い方は、[件名標目表のガイド](models/subject_headings/README.md)にあります。
 
