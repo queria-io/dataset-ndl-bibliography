@@ -1,0 +1,113 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 雑誌
+  en: Periodicals
+description:
+  ja: |-
+    デジタル化された雑誌の書誌です。1 行が 1 タイトルで、巻号ごとの行はありません。
+
+    - 複数の値はリストで持ちます
+    - 創刊年から最終号の年までの全部の号が、デジタル化されているとは限りません
+    - 公開範囲が号によって違う雑誌は、最も広い範囲で載っています
+  en: |-
+    Digitized periodicals. Each row is one title, not one issue.
+
+    - Columns with several values are lists
+    - Not every issue between the first and last year is digitized
+    - When availability differs by issue, the widest one is given
+sources: [ndl_digital_collections]
+primary_key: [item_id]
+columns:
+  - name: item_id
+    title:
+      ja: 資料の番号
+      en: Item ID
+    description:
+      ja: "国立国会図書館デジタルコレクションの永続的識別子（info:ndljp/pid/）の数字"
+      en: "Number in the persistent identifier (info:ndljp/pid/) of the NDL Digital Collections"
+  - name: title
+    title:
+      ja: タイトル
+      en: Title
+  - name: series_titles
+    title:
+      ja: シリーズのタイトル
+      en: Series titles
+  - name: edition
+    title:
+      ja: 版表示
+      en: Edition statement
+  - name: authors
+    title:
+      ja: 著者
+      en: Authors
+    description:
+      ja: "役割が付く値もあります。「文部省 編」など"
+      en: "Some values include a role, such as 編 (editor)"
+  - name: publishers
+    title:
+      ja: 出版者
+      en: Publishers
+  - name: published_text
+    title:
+      ja: 出版日の表記
+      en: Publication date as written
+    description:
+      ja: "「大正15」「明43」など、資料の表記に沿った文字列"
+      en: "Text as recorded for the item, such as 大正15"
+  - name: published_w3cdtf
+    title:
+      ja: 出版日
+      en: Publication date
+    description:
+      ja: "W3CDTF の形の日付。年だけの値と、年月・年月日の値があります。2 つの値は「||」で区切られます"
+      en: "W3CDTF date: year, year-month or full date. Two values are separated by ||"
+  - name: start_year
+    title:
+      ja: 創刊年
+      en: First year of publication
+  - name: end_year
+    title:
+      ja: 最終号の年
+      en: Last year of publication
+    description:
+      ja: "続いている雑誌と、分からない雑誌は空です"
+      en: "Empty when the periodical continues or the year is unknown"
+  - name: issns
+    title:
+      ja: ISSN
+      en: ISSNs
+  - name: extent
+    title:
+      ja: 容量・大きさ
+      en: Extent and size
+    description:
+      ja: "「82p 図版 ; 18cm」など"
+      en: "For example 82p 図版 ; 18cm"
+  - name: ndlc_codes
+    title:
+      ja: 国立国会図書館分類表
+      en: NDLC codes
+  - name: availability
+    title:
+      ja: 公開範囲
+      en: Availability
+    description:
+      ja: "インターネット公開・入手困難資料・国立国会図書館内限定公開のどれか。入手困難資料は、図書館と個人の登録利用者への送信で読めます"
+      en: "Open on the internet (インターネット公開), out of print and sent to libraries and registered users (入手困難資料), or viewable only at the NDL (国立国会図書館内限定公開)"
+    dimension: categorical
+  - name: rights_status
+    title:
+      ja: 権利区分
+      en: Rights status
+    description:
+      ja: "インターネット公開の資料だけにあります。保護期間満了・許諾・裁定のどれか"
+      en: "Only for items open on the internet: expired (保護期間満了), permission (許諾) or ruling (裁定)"
+    dimension: categorical
+  - name: source_url
+    title:
+      ja: 資料のページ
+      en: Item page
+    description:
+      ja: "国立国会図書館デジタルコレクションの URL"
+      en: "URL in the NDL Digital Collections"

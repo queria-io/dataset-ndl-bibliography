@@ -1,0 +1,104 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 博士論文
+  en: Doctoral dissertations
+description:
+  ja: |-
+    国立国会図書館がデジタル化した博士論文の書誌です。1 行が 1 論文で、学位を授与した大学と日付が分かります。
+
+    - 複数の値はリストで持ちます
+    - 大学が自分で公開した博士論文は入っていません
+  en: |-
+    Doctoral dissertations digitized by the NDL. Each row is one dissertation, with the university and date of the degree.
+
+    - Columns with several values are lists
+    - Dissertations published online by the universities themselves are not included
+sources: [ndl_digital_collections]
+primary_key: [item_id]
+columns:
+  - name: item_id
+    title:
+      ja: 資料の番号
+      en: Item ID
+    description:
+      ja: "国立国会図書館デジタルコレクションの永続的識別子（info:ndljp/pid/）の数字"
+      en: "Number in the persistent identifier (info:ndljp/pid/) of the NDL Digital Collections"
+  - name: title
+    title:
+      ja: タイトル
+      en: Title
+  - name: authors
+    title:
+      ja: 著者
+      en: Authors
+    description:
+      ja: "役割が付く値もあります。「文部省 編」など"
+      en: "Some values include a role, such as 編 (editor)"
+  - name: university
+    title:
+      ja: 博士授与大学
+      en: Degree-granting university
+    dimension: categorical
+  - name: dissertation_number
+    title:
+      ja: 博士論文報告番号
+      en: Dissertation number
+    description:
+      ja: "甲は課程博士、乙は論文博士です"
+      en: "甲 is a doctorate by coursework, 乙 a doctorate by dissertation only"
+  - name: degree
+    title:
+      ja: 学位
+      en: Degree
+    description:
+      ja: "「工学博士」「博士 (医学)」など"
+      en: "For example 工学博士 (Doctor of Engineering)"
+    dimension: categorical
+  - name: degree_awarded_text
+    title:
+      ja: 博士授与日の表記
+      en: Degree date as written
+  - name: degree_awarded_date
+    title:
+      ja: 博士授与日
+      en: Degree date
+    description:
+      ja: "和暦の表記を西暦の日付に直した値。年月日がそろわない表記は空です"
+      en: "Converted from the Japanese era date. Empty when the day is not given"
+  - name: published_w3cdtf
+    title:
+      ja: 出版日
+      en: Publication date
+    description:
+      ja: "W3CDTF の形の日付。年だけの値と、年月・年月日の値があります。2 つの値は「||」で区切られます"
+      en: "W3CDTF date: year, year-month or full date. Two values are separated by ||"
+  - name: publication_year
+    title:
+      ja: 出版年
+      en: Publication year
+    description:
+      ja: "出版日の最初の年"
+      en: "First year in the publication date"
+  - name: availability
+    title:
+      ja: 公開範囲
+      en: Availability
+    description:
+      ja: "インターネット公開・入手困難資料・国立国会図書館内限定公開のどれか。入手困難資料は、図書館と個人の登録利用者への送信で読めます"
+      en: "Open on the internet (インターネット公開), out of print and sent to libraries and registered users (入手困難資料), or viewable only at the NDL (国立国会図書館内限定公開)"
+    dimension: categorical
+  - name: rights_status
+    title:
+      ja: 権利区分
+      en: Rights status
+    description:
+      ja: "インターネット公開の資料だけにあります。保護期間満了・許諾・裁定のどれか"
+      en: "Only for items open on the internet: expired (保護期間満了), permission (許諾) or ruling (裁定)"
+    dimension: categorical
+  - name: source_url
+    title:
+      ja: 資料のページ
+      en: Item page
+    description:
+      ja: "国立国会図書館デジタルコレクションの URL"
+      en: "URL in the NDL Digital Collections"
