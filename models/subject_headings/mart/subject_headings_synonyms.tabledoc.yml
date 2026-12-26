@@ -1,0 +1,33 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 件名標目の同義語
+  en: Synonyms of subject headings
+description:
+  ja: |-
+    件名標目と同じ意味の別の言葉です。1 行が 1 件名の 1 つの同義語です。
+
+    - 日本語のほかに、英語の言葉も入っています
+  en: |-
+    Other words with the same meaning as a subject heading. Each row is one synonym of one heading.
+
+    - Synonyms are in Japanese and in English
+sources: [ndlsh]
+columns:
+  - name: heading_id
+    title:
+      ja: 件名の ID
+      en: Heading ID
+    description:
+      ja: "Web NDL Authorities の典拠 ID。先頭の s は一般細目、k は形式細目"
+      en: "Authority ID in Web NDL Authorities. A leading s marks a general subdivision, and k a form subdivision"
+  - name: name
+    title:
+      ja: 同義語
+      en: Synonym
+  - name: name_kana
+    title:
+      ja: 同義語のよみ
+      en: Synonym in katakana
+    description:
+      ja: "配布元がよみを付けていない同義語は NULL"
+      en: "NULL when the library gives no reading"

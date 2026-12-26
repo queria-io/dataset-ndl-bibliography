@@ -1,0 +1,101 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 件名標目
+  en: Subject headings
+description:
+  ja: |-
+    国立国会図書館が本の主題を表すために使う言葉（件名標目）の一覧です。1 行が 1 件名で、よみと分類記号を持ちます。
+
+    - 書誌の件名とは `name` で結合できます。書誌の件名に「陸軍--日本」のような細目が付くときは、`--` より前の言葉でも探してください
+    - 個人名と、ほとんどの団体名は入っていません
+  en: |-
+    Terms the National Diet Library of Japan uses to describe what a book is about (subject headings). Each row is one heading, with its reading and classification numbers.
+
+    - Join to the subjects of bibliographic records on `name`. When a subject has a subdivision, as in "陸軍--日本", also look up the part before `--`
+    - Personal names and most names of organizations are not included
+sources: [ndlsh]
+primary_key: [heading_id]
+columns:
+  - name: heading_id
+    title:
+      ja: 件名の ID
+      en: Heading ID
+    description:
+      ja: "Web NDL Authorities の典拠 ID。先頭の s は一般細目、k は形式細目"
+      en: "Authority ID in Web NDL Authorities. A leading s marks a general subdivision, and k a form subdivision"
+  - name: name
+    title:
+      ja: 件名
+      en: Heading
+    description:
+      ja: "細目が付く件名は「--」でつないだ形"
+      en: "Subdivided headings are joined with \"--\""
+  - name: name_kana
+    title:
+      ja: 件名のよみ
+      en: Heading in katakana
+  - name: kind
+    title:
+      ja: 種類
+      en: Kind
+    description:
+      ja: "普通件名・地名・団体名・一般細目・形式細目。細目は、ほかの件名の後ろに付けて使う言葉"
+      en: "普通件名 (topical term), 地名 (geographic name), 団体名 (corporate name), 一般細目 (general subdivision) or 形式細目 (form subdivision). Subdivisions are added after another heading"
+    dimension: categorical
+  - name: ndc10_codes
+    title:
+      ja: 日本十進分類法 10 版の記号
+      en: NDC 10th edition numbers
+    description:
+      ja: "件名に対応する代表的な分類記号"
+      en: "Representative class numbers for the heading, from the Nippon Decimal Classification"
+  - name: ndc9_codes
+    title:
+      ja: 日本十進分類法 9 版の記号
+      en: NDC 9th edition numbers
+  - name: ndlc_codes
+    title:
+      ja: 国立国会図書館分類表の記号
+      en: NDLC numbers
+    description:
+      ja: "件名に対応する代表的な分類記号"
+      en: "Representative class numbers for the heading, from the National Diet Library Classification"
+  - name: notes
+    title:
+      ja: 注記
+      en: Notes
+    description:
+      ja: "件名の使い方。地名の細目を付けられるかなど"
+      en: "How to use the heading, such as whether it can be subdivided by place"
+  - name: sources
+    title:
+      ja: 典拠にした資料
+      en: Sources consulted
+    description:
+      ja: "件名を決めるときに根拠にした本や事典"
+      en: "Books and reference works the heading is based on"
+  - name: history_notes
+    title:
+      ja: 編集履歴
+      en: Change history
+    description:
+      ja: "件名の言葉を変えた記録。変更前→変更後"
+      en: "Changes to the wording of the heading, old→new"
+  - name: created_date
+    title:
+      ja: 作成日
+      en: Created
+  - name: updated_at
+    title:
+      ja: 最終更新日時
+      en: Last updated
+    description:
+      ja: "日本時間"
+      en: "Japan time"
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: "この件名の Web NDL Authorities のページ"
+      en: "Page of this heading in Web NDL Authorities"
