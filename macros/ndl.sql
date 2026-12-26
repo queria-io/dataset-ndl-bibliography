@@ -17,14 +17,34 @@ nullif(nullif(try_cast(nullif(regexp_extract(split_part({{ column }}, '||', {{ n
 {% macro ndl_publication_year(column, written) -%}
 case
     when {{ ndl_year(column) }} % 100 = 0
-        and ({{ written }} like '%--%' or not regexp_matches({{ written }}, '[0-9０-９元一二三四五六七八九十]')) then null
+        and ({{ written }} like '%--%' or not regexp_matches({{ written }}, '[0-9０-９一二三四五六七八九十]|元年')) then null
     else {{ ndl_year(column) }}
 end
 {%- endmacro %}
 
-{# 創刊年が「[19--]-1964」のように世紀までの雑誌か。このとき、最初の年は最終号の年を指す #}
-{% macro ndl_start_unknown(written) -%}
-coalesce(regexp_matches({{ written }}, '^[\[〔]?\d{2}--[\]〕]?-'), false)
+{# 創刊年が分からない雑誌か。「[19--]-1964」と、2 つ目の年が無い「[194-]-1949」。最初の年は最終号の年を指す #}
+{% macro ndl_start_unknown(column, written) -%}
+coalesce(
+    regexp_matches({{ written }}, '^[\[〔]?\d{2}--[\]〕]?-')
+    or (regexp_matches({{ written }}, '^[\[〔]?\d{3}-[\]〕]?-') and {{ ndl_year(column, 2) }} is null),
+    false
+)
+{%- endmacro %}
+
+{# 雑誌の創刊年 #}
+{% macro ndl_start_year(column, written) -%}
+case when not {{ ndl_start_unknown(column, written) }} then {{ ndl_year(column) }} end
+{%- endmacro %}
+
+{# 雑誌の最終号の年 #}
+{% macro ndl_end_year(column, written) -%}
+coalesce(
+    {{ ndl_year(column, 2) }},
+    case
+        when {{ ndl_start_unknown(column, written) }} and regexp_matches({{ written }}, '-[\[〔]?\d{4}[\]〕]?$')
+            then {{ ndl_year(column) }}
+    end
+)
 {%- endmacro %}
 
 {# 「平成9年3月24日」の形の和暦を日付にする。日までそろわない値は NULL #}
