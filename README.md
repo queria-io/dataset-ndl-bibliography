@@ -110,3 +110,7 @@ ORDER BY books DESC;
 [国立国会図書館オープンデータセット](https://www.ndl.go.jp/dlib/standards/opendataset)の「国立国会図書館デジタルコレクション書誌情報」を加工しています。書誌はパブリックドメインで、営利・非営利を問わず手続きなしで使えます。書誌から開ける画像と音声は含みません。それぞれの資料の利用条件に従ってください。
 
 件名標目表（`subject_headings`）は、[Web NDL Authorities](https://id.ndl.go.jp/auth/ndla/)（国立国会図書館）から取得したデータを加工しています。申請なしで、営利の目的にも使えます。このデータを使った成果物を公表するときは、Web NDL Authorities から取得したデータであることを明示してください（[利用条件](https://id.ndl.go.jp/information/use/)）。
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
