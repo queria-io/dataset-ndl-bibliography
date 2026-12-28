@@ -13,15 +13,26 @@ description:
 
     Source: National Diet Library open datasets (as of February 2, 2026). The subject headings were obtained from Web NDL Authorities. Processed by Queria.
 topics:
-  - 国立国会図書館
-  - 書誌
-  - 図書
-  - 古典籍
-  - 雑誌
-  - 博士論文
-  - 歴史的音源
-  - 件名標目
-  - シソーラス
+  ja:
+    - 国立国会図書館
+    - 書誌
+    - 図書
+    - 古典籍
+    - 雑誌
+    - 博士論文
+    - 歴史的音源
+    - 件名標目
+    - シソーラス
+  en:
+    - National Diet Library
+    - bibliography
+    - books
+    - rare books
+    - magazines
+    - doctoral dissertations
+    - historical sound recordings
+    - subject headings
+    - thesaurus
 language: ja
 licenses:
   - id: ndl-public-domain
