@@ -1,18 +1,21 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: digital_collections.periodicals
 title:
-  ja: 図書
-  en: Books
+  ja: 雑誌
+  en: Periodicals
 description:
   ja: |-
-    国立国会図書館デジタルコレクションでデジタル化された図書の書誌です。1 行が 1 冊です。
+    デジタル化された雑誌の書誌です。1 行が 1 タイトルで、巻号ごとの行はありません。
 
     - 複数の値はリストで持ちます
-    - 合冊のタイトルは「||」でつながっています
+    - 創刊年から最終号の年までの全部の号が、デジタル化されているとは限りません
+    - 公開範囲が号によって違う雑誌は、最も広い範囲で載っています
   en: |-
-    Books digitized in the NDL Digital Collections. Each row is one volume.
+    Digitized periodicals. Each row is one title, not one issue.
 
     - Columns with several values are lists
-    - Titles bound together are joined with ||
+    - Not every issue between the first and last year is digitized
+    - When availability differs by issue, the widest one is given
 sources: [ndl_digital_collections]
 primary_key: [item_id]
 columns:
@@ -27,10 +30,6 @@ columns:
     title:
       ja: タイトル
       en: Title
-  - name: volume
-    title:
-      ja: 巻次・部編番号
-      en: Volume or part
   - name: series_titles
     title:
       ja: シリーズのタイトル
@@ -64,17 +63,21 @@ columns:
     description:
       ja: "W3CDTF の形の日付。年だけの値と、年月・年月日の値があります。2 つの値は「||」で区切られます"
       en: "W3CDTF date: year, year-month or full date. Two values are separated by ||"
-  - name: publication_year
+  - name: start_year
     title:
-      ja: 出版年
-      en: Publication year
+      ja: 創刊年
+      en: First year of publication
+  - name: end_year
+    title:
+      ja: 最終号の年
+      en: Last year of publication
     description:
-      ja: "出版日の最初の年。世紀までしか分からない資料は空で、年代まで分かる資料はその年代の最初の年です"
-      en: "First year in the publication date. Empty when only the century is known; the first year of the decade when only the decade is known"
-  - name: isbns
+      ja: "続いている雑誌と、分からない雑誌は空です"
+      en: "Empty when the periodical continues or the year is unknown"
+  - name: issns
     title:
-      ja: ISBN
-      en: ISBNs
+      ja: ISSN
+      en: ISSNs
   - name: extent
     title:
       ja: 容量・大きさ
@@ -82,32 +85,10 @@ columns:
     description:
       ja: "「82p 図版 ; 18cm」など"
       en: "For example 82p 図版 ; 18cm"
-  - name: ndc_codes
-    title:
-      ja: 日本十進分類法
-      en: NDC codes
-    description:
-      ja: "NDC の版の区別が無い分類"
-      en: "Nippon Decimal Classification codes with no edition given"
-  - name: ndc8_codes
-    title:
-      ja: 日本十進分類法 新訂8版
-      en: NDC 8th edition codes
-  - name: ndc9_codes
-    title:
-      ja: 日本十進分類法 新訂9版
-      en: NDC 9th edition codes
   - name: ndlc_codes
     title:
       ja: 国立国会図書館分類表
       en: NDLC codes
-  - name: subjects
-    title:
-      ja: 件名
-      en: Subjects
-    description:
-      ja: "国立国会図書館件名標目表（NDLSH）の件名。細目は「陸軍--日本」のように付きます"
-      en: "Subject headings from the NDLSH. Subdivisions follow --, as in 陸軍--日本"
   - name: availability
     title:
       ja: 公開範囲
@@ -124,10 +105,6 @@ columns:
       ja: "インターネット公開の資料だけにあります。保護期間満了・許諾・裁定のどれか"
       en: "Only for items open on the internet: expired (保護期間満了), permission (許諾) or ruling (裁定)"
     dimension: categorical
-  - name: rights_note
-    title:
-      ja: 権利区分の注記
-      en: Rights note
   - name: source_url
     title:
       ja: 資料のページ

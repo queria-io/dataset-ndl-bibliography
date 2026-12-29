@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: subject_headings.synonyms
 title:
   ja: 件名標目の同義語
   en: Synonyms of subject headings

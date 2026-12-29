@@ -1,0 +1,11 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: subject_headings
+title:
+  ja: 件名標目表
+  en: Subject headings
+description:
+  ja: 本の主題を表す言葉（件名標目）と、その上下関係・同義語・分類記号です。Web NDL Authorities から取得したデータです。
+  en: Terms that describe what a book is about (subject headings), with their hierarchy,
+    synonyms and class numbers. Obtained from Web NDL Authorities.
+documents:
+- models/subject_headings/README.md

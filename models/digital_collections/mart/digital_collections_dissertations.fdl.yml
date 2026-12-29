@@ -1,20 +1,19 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: digital_collections.dissertations
 title:
-  ja: 雑誌
-  en: Periodicals
+  ja: 博士論文
+  en: Doctoral dissertations
 description:
   ja: |-
-    デジタル化された雑誌の書誌です。1 行が 1 タイトルで、巻号ごとの行はありません。
+    国立国会図書館がデジタル化した博士論文の書誌です。1 行が 1 論文で、学位を授与した大学と日付が分かります。
 
     - 複数の値はリストで持ちます
-    - 創刊年から最終号の年までの全部の号が、デジタル化されているとは限りません
-    - 公開範囲が号によって違う雑誌は、最も広い範囲で載っています
+    - 大学が自分で公開した博士論文は入っていません
   en: |-
-    Digitized periodicals. Each row is one title, not one issue.
+    Doctoral dissertations digitized by the NDL. Each row is one dissertation, with the university and date of the degree.
 
     - Columns with several values are lists
-    - Not every issue between the first and last year is digitized
-    - When availability differs by issue, the widest one is given
+    - Dissertations published online by the universities themselves are not included
 sources: [ndl_digital_collections]
 primary_key: [item_id]
 columns:
@@ -29,14 +28,6 @@ columns:
     title:
       ja: タイトル
       en: Title
-  - name: series_titles
-    title:
-      ja: シリーズのタイトル
-      en: Series titles
-  - name: edition
-    title:
-      ja: 版表示
-      en: Edition statement
   - name: authors
     title:
       ja: 著者
@@ -44,17 +35,37 @@ columns:
     description:
       ja: "役割が付く値もあります。「文部省 編」など"
       en: "Some values include a role, such as 編 (editor)"
-  - name: publishers
+  - name: university
     title:
-      ja: 出版者
-      en: Publishers
-  - name: published_text
+      ja: 博士授与大学
+      en: Degree-granting university
+    dimension: categorical
+  - name: dissertation_number
     title:
-      ja: 出版日の表記
-      en: Publication date as written
+      ja: 博士論文報告番号
+      en: Dissertation number
     description:
-      ja: "「大正15」「明43」など、資料の表記に沿った文字列"
-      en: "Text as recorded for the item, such as 大正15"
+      ja: "甲は課程博士、乙は論文博士です"
+      en: "甲 is a doctorate by coursework, 乙 a doctorate by dissertation only"
+  - name: degree
+    title:
+      ja: 学位
+      en: Degree
+    description:
+      ja: "「工学博士」「博士 (医学)」など"
+      en: "For example 工学博士 (Doctor of Engineering)"
+    dimension: categorical
+  - name: degree_awarded_text
+    title:
+      ja: 博士授与日の表記
+      en: Degree date as written
+  - name: degree_awarded_date
+    title:
+      ja: 博士授与日
+      en: Degree date
+    description:
+      ja: "和暦の表記を西暦の日付に直した値。年月日がそろわない表記は空です"
+      en: "Converted from the Japanese era date. Empty when the day is not given"
   - name: published_w3cdtf
     title:
       ja: 出版日
@@ -62,32 +73,13 @@ columns:
     description:
       ja: "W3CDTF の形の日付。年だけの値と、年月・年月日の値があります。2 つの値は「||」で区切られます"
       en: "W3CDTF date: year, year-month or full date. Two values are separated by ||"
-  - name: start_year
+  - name: publication_year
     title:
-      ja: 創刊年
-      en: First year of publication
-  - name: end_year
-    title:
-      ja: 最終号の年
-      en: Last year of publication
+      ja: 出版年
+      en: Publication year
     description:
-      ja: "続いている雑誌と、分からない雑誌は空です"
-      en: "Empty when the periodical continues or the year is unknown"
-  - name: issns
-    title:
-      ja: ISSN
-      en: ISSNs
-  - name: extent
-    title:
-      ja: 容量・大きさ
-      en: Extent and size
-    description:
-      ja: "「82p 図版 ; 18cm」など"
-      en: "For example 82p 図版 ; 18cm"
-  - name: ndlc_codes
-    title:
-      ja: 国立国会図書館分類表
-      en: NDLC codes
+      ja: "出版日の最初の年"
+      en: "First year in the publication date"
   - name: availability
     title:
       ja: 公開範囲

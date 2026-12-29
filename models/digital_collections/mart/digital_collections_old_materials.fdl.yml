@@ -1,18 +1,19 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: digital_collections.old_materials
 title:
-  ja: 博士論文
-  en: Doctoral dissertations
+  ja: 古典籍
+  en: Old and rare materials
 description:
   ja: |-
-    国立国会図書館がデジタル化した博士論文の書誌です。1 行が 1 論文で、学位を授与した大学と日付が分かります。
+    デジタル化された古典籍（江戸時代以前の和漢書、古文書、絵図など）の書誌です。1 行が 1 点です。
 
     - 複数の値はリストで持ちます
-    - 大学が自分で公開した博士論文は入っていません
+    - 合冊のタイトルは「||」でつながっています
   en: |-
-    Doctoral dissertations digitized by the NDL. Each row is one dissertation, with the university and date of the degree.
+    Digitized old and rare materials, such as pre-modern books, manuscripts and picture maps. Each row is one item.
 
     - Columns with several values are lists
-    - Dissertations published online by the universities themselves are not included
+    - Titles bound together are joined with ||
 sources: [ndl_digital_collections]
 primary_key: [item_id]
 columns:
@@ -27,6 +28,18 @@ columns:
     title:
       ja: タイトル
       en: Title
+  - name: volume
+    title:
+      ja: 巻次・部編番号
+      en: Volume or part
+  - name: series_titles
+    title:
+      ja: シリーズのタイトル
+      en: Series titles
+  - name: edition
+    title:
+      ja: 版表示
+      en: Edition statement
   - name: authors
     title:
       ja: 著者
@@ -34,37 +47,17 @@ columns:
     description:
       ja: "役割が付く値もあります。「文部省 編」など"
       en: "Some values include a role, such as 編 (editor)"
-  - name: university
+  - name: publishers
     title:
-      ja: 博士授与大学
-      en: Degree-granting university
-    dimension: categorical
-  - name: dissertation_number
+      ja: 出版者
+      en: Publishers
+  - name: published_text
     title:
-      ja: 博士論文報告番号
-      en: Dissertation number
+      ja: 出版日の表記
+      en: Publication date as written
     description:
-      ja: "甲は課程博士、乙は論文博士です"
-      en: "甲 is a doctorate by coursework, 乙 a doctorate by dissertation only"
-  - name: degree
-    title:
-      ja: 学位
-      en: Degree
-    description:
-      ja: "「工学博士」「博士 (医学)」など"
-      en: "For example 工学博士 (Doctor of Engineering)"
-    dimension: categorical
-  - name: degree_awarded_text
-    title:
-      ja: 博士授与日の表記
-      en: Degree date as written
-  - name: degree_awarded_date
-    title:
-      ja: 博士授与日
-      en: Degree date
-    description:
-      ja: "和暦の表記を西暦の日付に直した値。年月日がそろわない表記は空です"
-      en: "Converted from the Japanese era date. Empty when the day is not given"
+      ja: "「大正15」「明43」など、資料の表記に沿った文字列"
+      en: "Text as recorded for the item, such as 大正15"
   - name: published_w3cdtf
     title:
       ja: 出版日
@@ -77,8 +70,23 @@ columns:
       ja: 出版年
       en: Publication year
     description:
-      ja: "出版日の最初の年"
-      en: "First year in the publication date"
+      ja: "出版日の最初の年。世紀や時代までしか分からない資料は空で、年代まで分かる資料はその年代の最初の年です"
+      en: "First year in the publication date. Empty when only the century or era is known; the first year of the decade when only the decade is known"
+  - name: extent
+    title:
+      ja: 容量・大きさ
+      en: Extent and size
+    description:
+      ja: "「82p 図版 ; 18cm」など"
+      en: "For example 82p 図版 ; 18cm"
+  - name: subjects
+    title:
+      ja: 件名
+      en: Subjects
+  - name: collections
+    title:
+      ja: コレクション
+      en: Collections
   - name: availability
     title:
       ja: 公開範囲
@@ -95,6 +103,10 @@ columns:
       ja: "インターネット公開の資料だけにあります。保護期間満了・許諾・裁定のどれか"
       en: "Only for items open on the internet: expired (保護期間満了), permission (許諾) or ruling (裁定)"
     dimension: categorical
+  - name: rights_note
+    title:
+      ja: 権利区分の注記
+      en: Rights note
   - name: source_url
     title:
       ja: 資料のページ
